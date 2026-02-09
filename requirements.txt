@@ -1,0 +1,12 @@
+tensorflow>=2.16.0
+pandas
+numpy
+scikit-learn
+fastapi
+uvicorn
+streamlit
+plotly
+requests
+keras-tuner
+optuna
+pickle5 ; python_version < '3.8'

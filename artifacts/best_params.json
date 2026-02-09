@@ -1,0 +1,7 @@
+{
+    "embedding_dim": 96,
+    "learning_rate": 0.00039097634904231845,
+    "dense_units_1": 128,
+    "dense_units_2": 64,
+    "dropout_rate": 0.06088587144454716
+}

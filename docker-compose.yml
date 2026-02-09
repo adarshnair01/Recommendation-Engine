@@ -1,0 +1,46 @@
+services:
+  training:
+    build:
+      context: .
+      dockerfile: docker/training.Dockerfile
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./backend/data:/app/backend/data
+      - ./backend/training/dags:/app/airflow/dags
+    ports:
+      - "8080:8080"
+    environment:
+      - TF_USE_LEGACY_KERAS=1
+      - PYTHONPATH=/app
+      - AIRFLOW__LOGGING__LOG_LEVEL=WARNING
+      - AIRFLOW__LOGGING__FAB_LOGGING_LEVEL=ERROR
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+
+  inference:
+    build:
+      context: .
+      dockerfile: docker/inference.Dockerfile
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./backend/data:/app/backend/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      - training
+    environment:
+      - TF_USE_LEGACY_KERAS=1
+      - PYTHONPATH=/app
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/dashboard-react.Dockerfile
+    volumes:
+      - ./frontend-new:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - inference
+    environment:
+      - VITE_API_URL=http://localhost:8000
